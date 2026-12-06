@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mera baacha mwahhh ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #443b3b;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 58px);
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.welcome-text {
+    color: #8c7777;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+button {
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.main-button {
+    background: #fff;
+    border: 1px solid #d9bcbc;
+    color: #725555;
+    padding: 14px 30px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #f9eeee;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.small-heading {
+    font-size: 32px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
+
+.instruction {
+    color: #a38b8b;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.envelopes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(65px, 105px));
+    gap: 22px;
+    justify-content: center;
+    width: 100%;
+    max-width: 650px;
+}
+
+.envelope {
+    height: 85px;
+    border: 1px solid #eadada;
+    background: #fffafa;
+    color: #c18c94;
+    font-size: 30px;
+    transition: 0.25s;
+}
+
+.envelope:hover {
+    background: #f9eeee;
+    transform: translateY(-4px);
+}
+
+.envelope.opened {
+    display: none;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(50, 35, 35, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.popup {
+    background: #fff;
+    width: 100%;
+    max-width: 490px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 35px 30px;
+    position: relative;
+    box-shadow: 0 12px 45px rgba(0,0,0,0.12);
+    animation: appear 0.25s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    border: none;
+    background: none;
+    color: #9b8585;
+    font-size: 25px;
+}
+
+.popup h2 {
+    font-size: 25px;
+    font-weight: normal;
+    color: #9b7378;
+    margin: 10px 0 20px;
+}
+
+.popup-message {
+    white-space: pre-wrap;
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #665858;
+}
+
+.heart {
+    color: #c18c94;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+@media (max-width: 520px) {
+    .envelopes {
+        grid-template-columns: repeat(3, minmax(65px, 90px));
+        gap: 14px;
+    }
+
+    .envelope {
+        height: 75px;
+    }
+
+    .popup {
+        padding: 35px 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+<section class="page" id="welcome">
+    <h1>mera baacha mwahhh</h1>
+
+    <p class="welcome-text">
+        i will miss you so much and ill allways love you
+    </p>
+
+    <button class="main-button" onclick="openWebsite()">
+        open ur surpise ♡
+    </button>
+</section>
+
+<!-- ENVELOPE PAGE -->
+<section class="page hidden" id="messages">
+
+    <h1 class="small-heading">little messages for you ♡</h1>
+
+    <p class="instruction">click envelopes</p>
+
+    <div class="envelopes" id="envelopes"></div>
+
+    <p class="heart">♡</p>
+</section>
+
+<!-- POPUP -->
+<div class="overlay hidden" id="overlay" onclick="closePopup(event)">
+    <div class="popup">
+        <button class="close" onclick="hidePopup()">×</button>
+        <h2 id="popup-title"></h2>
+        <div class="popup-message" id="popup-message"></div>
+        <div class="heart">♡</div>
+    </div>
+</div>
+
+<script>
+
+const letters = [
+{
+    title: "My favourite person",
+    message: `My BABYYY, I hope you know how special you are to me. You always keep me happy and make me feel love. You always listen to me and never tell me to be quiet ahahha you're my favourite person, always.`
+},
+{
+    title: "I miss you",
+    message: `My JAAAAANU, I wish I could be with you right now. I miss your presence, your voice, your attention and everything about you. I CANT WAIT TOO MEET U AGAIN ILL ALLWAYS LOVE YOU ENDLESSLY`
+},
+{
+    title: "My safe place",
+    message: `You have become someone I can turn to, someone who makes everything feel a little easier. I hope I make you feel just as loved and appreciated as you make me feel. I never want you to doubt how much you mean to me. You are so precious to my heart.`
+},
+{
+    title: "Why I love you",
+    message: `I love you because you're YOU. I love your personality, your smile, the way you make me happy without even trying. I just want you to be yourself because that's the person I fell in love with AND I WILL ALWAYS BE IN LOVE WITH FOREVER BABU BEAR`
+},
+{
+    title: "My future",
+    message: `I WISH WE LIVE TOGETHER IN ONE HOUSE HAVE CHOOTE CHOOTE BAACHEE AND LIVE OUR LIVES TOGETHER HAPPILY IN ONE GHAR W OUT NOTHING BOTHERING US OMGGGG THATS THE LIFE HAHAHAH`
+},
+{
+    title: "When you're having a bad day",
+    message: `My baby, if today hasn't been the best, I hope you remember how loved you are BY MEEEEEEEEEEE. You don't have to have everything figured out okay??? I can help my sweet boy figure things out. I'll always support you, encourage you and remind you how amazing you are AND SOOO CUTE BUGUGUGGUUUU`
+},
+{
+    title: "My favourite smile",
+    message: `WHENEVER YOUR HAPPY OMGGGGGG IT MAKES ME SOO HAPPY like ur smile is just sooo cute and i love it sooo muchh like omggg i hope you always stay happy my handsome boy`
+},
+{
+    title: "Youll always be enough for me",
+    message: `Thank you for being in my life. Thank you rlly for everything your all i ever need and want like holy i cant tell you how much i love you like shri guru granth sahib ji i love you so much every gurdwara i go to in india ill pray for us to be together for ever and to make you happy always my lovieee`
+},
+{
+    title: "No matter the distance",
+    message: `Its okayy i know we aint gonna be close in a couple of hours ill try my best okay tbh i might write ur number on a paper js incase yk baby thats how much i care in india ill use every wifi i can get js to text my baby and once i get a phone ill get a simcard then ill have data okayy so dwww ill be calling nd texting 24/7 mwahhhhh`
+},
+{
+    title: "My biggest love letter",
+    message: `My baby, I don't think words will ever fully explain how much I love you. If I could give you one thing, it would be the ability to see yourself through my eyes, just so you could understand how important you are to me. I want to keep making memories with you, loving you, supporting you and reminding you that you're appreciated. You're my baacha, my happiness and one of the most beautiful parts of my life. I love you so, so much. MWAHHHH. ❤️`
+}
+];
+
+function openWebsite() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("messages").classList.remove("hidden");
+}
+
+const envelopeContainer = document.getElementById("envelopes");
+
+letters.forEach((letter, index) => {
+    const envelope = document.createElement("button");
+
+    envelope.className = "envelope";
+    envelope.innerHTML = "♡";
+    envelope.setAttribute("aria-label", "Open message " + (index + 1));
+
+    envelope.addEventListener("click", () => {
+        envelope.classList.add("opened");
+        showPopup(letter);
+        checkAllOpened();
+    });
+
+    envelopeContainer.appendChild(envelope);
+});
+
+function showPopup(letter) {
+    document.getElementById("popup-title").textContent = letter.title;
+    document.getElementById("popup-message").textContent = letter.message;
+    document.getElementById("overlay").classList.remove("hidden");
+}
+
+function hidePopup() {
+    document.getElementById("overlay").classList.add("hidden");
+}
+
+function closePopup(event) {
+    if (event.target.id === "overlay") {
+        hidePopup();
+    }
+}
+
+function checkAllOpened() {
+    const remaining = document.querySelectorAll(".envelope:not(.opened)");
+
+    if (remaining.length === 0) {
+        setTimeout(() => {
+            document.getElementById("popup-title").textContent = "♡";
+            document.getElementById("popup-message").textContent =
+                "i love you so muchh buggu allways stay happy";
+            document.getElementById("overlay").classList.remove("hidden");
+        }, 400);
+    }
+}
+
+</script>
+
+</body>
+</html>
+
